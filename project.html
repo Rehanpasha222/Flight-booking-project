@@ -186,4 +186,7 @@ rows.forEach(row => {
 
     seatsContainer.appendChild(rowDiv);
 });
-
+function createSeat(label, price) {
+    const seat = document.createElement("div");
+    seat.classList.add("seat");
+    seat.innerHTML = `${label}<span>₹${price}</span>`;
