@@ -190,3 +190,12 @@ function createSeat(label, price) {
     const seat = document.createElement("div");
     seat.classList.add("seat");
     seat.innerHTML = `${label}<span>₹${price}</span>`;
+	if (bookedSeats.includes(label)) {
+        seat.classList.add("booked");
+    } else {
+        seat.addEventListener("click", () => toggleSeat(seat, label, price));
+    }
+
+    return seat;
+}
+
