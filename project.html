@@ -135,16 +135,121 @@ input {
 </style>
 </head>
 <body>
-<!-- ======= HEADER ======= -->
+<HEAD
+
 <header>
     <h1>SkyWings Airlines</h1>
 </header>
 
 <div class="container">
     
-    <!-- ======= SEAT MAP ======= -->
+    
     <div class="seat-map">
         <h2>Select Your Seats</h2>
         <div id="seatsContainer"></div>
     </div>
+<div class="details">
+<h2>Passenger Details</h2>
+<label>Name:</label><br>
+<input type="text" id="name" placeholder="Enter your name"><br><br>
+
+<label>Age:</label><br>
+        <input type="number" id="age" placeholder="Enter your age"><br><br>
+<label>Contact:</label><br>
+        <input type="text" id="contact" placeholder="Enter your contact"><br><br>
+
+<h3>Booking Summary</h3>
+        <p id="summary">No seats selected.</p>
+        <button onclick="confirmBooking()">Proceed to Payment</button>
+        <button class="reset-btn" onclick="resetSelection()">Reset Selection</button>
+    </div>
+</div>
+<script>
+const seatPrices = { window: 5000, aisle: 3500, middle: 2500 };
+const bookedSeats = ["A1","A6","C3","D4","F5"];
+const seatsContainer = document.getElementById("seatsContainer");
+const rows = ["A","B","C","D","E","F"];
+rows.forEach(row => {
+    const rowDiv = document.createElement("div");
+    rowDiv.classList.add("row");
+
+    const leftSide = document.createElement("div");
+    leftSide.classList.add("side");
+
+    const rightSide = document.createElement("div");
+    rightSide.classList.add("side");
+["1","2","3"].forEach((num, idx) => {
+        let seatType = idx === 0 ? "window" : idx === 1 ? "middle" : "aisle";
+        let seat = createSeat(`${row}${num}`, seatPrices[seatType]);
+        leftSide.appendChild(seat);
+    });
+
+"4","5","6"].forEach((num, idx) => {
+        let seatType = idx === 2 ? "window" : idx === 1 ? "middle" : "aisle";
+        let seat = createSeat(`${row}${num}`, seatPrices[seatType]);
+        rightSide.appendChild(seat);
+    });
+
+ const aisle = document.createElement("div");
+    aisle.classList.add("aisle-gap");
+
+    rowDiv.appendChild(leftSide);
+    rowDiv.appendChild(aisle);
+    rowDiv.appendChild(rightSide);
+
+    seatsContainer.appendChild(rowDiv);
+});
+function createSeat(label, price) {
+    const seat = document.createElement("div");
+    seat.classList.add("seat");
+    seat.innerHTML = `${label}<span>₹${price}</span>`;
+	if (bookedSeats.includes(label)) {
+        seat.classList.add("booked");
+    } else {
+        seat.addEventListener("click", () => toggleSeat(seat, label, price));
+    }
+
+    return seat;
+}
+let selectedSeats = [];
+function toggleSeat(seat, label, price) {
+    if (seat.classList.contains("booked")) return; // Ignore booked seats
+
+    seat.classList.toggle("selected");
+    
+    if (seat.classList.contains("selected")) {
+        selectedSeats.push({ label, price });
+    } else {
+        selectedSeats = selectedSeats.filter(s => s.label !== label);
+    }
+ updateSummary();
+}
+function updateSummary() {
+    if (selectedSeats.length === 0) {
+        document.getElementById("summary").textContent = "No seats selected.";
+        return;
+    }
+    let total = selectedSeats.reduce((sum, seat) => sum + seat.price, 0);
+    let seatList = selectedSeats.map(s => s.label).join(", ");
+    document.getElementById("summary").textContent = `Seats: ${seatList} | Total Fare: ₹${total}`;
+}
+function confirmBooking() {
+    if (selectedSeats.length === 0) {
+        alert("Please select at least one seat before proceeding.");
+        return;
+    }
+    alert("Proceeding to payment page...");
+    window.location.href = "payment.html"; // Redirect to payment page
+}
+
+function resetSelection() {
+    document.querySelectorAll(".seat.selected").forEach(seat => seat.classList.remove("selected"));
+    selectedSeats = [];
+    updateSummary();
+}
+</script>
+
+</body>
+</html>
+ passenger-seat-config
 
